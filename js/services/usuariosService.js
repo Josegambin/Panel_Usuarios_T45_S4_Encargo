@@ -24,5 +24,8 @@ export function obtenerUsuarios() {
  * @throws {Error} Si el identificador no es válido o si la petición HTTP falla.
  */
 export async function borrarUsuario(id) {
-  // TODO: Validar `id` y ejecutar DELETE contra `${URL_USUARIOS}/${id}` mediante `solicitar`.
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    throw new Error("ID de usuario no válido");
+  }
+  return solicitar(`${URL_USUARIOS}/${id}`, { method: "DELETE" });
 }

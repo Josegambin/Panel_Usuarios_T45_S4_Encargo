@@ -13,8 +13,16 @@
  * @throws {Error} Si falla la red o si `respuesta.ok` es `false` (ej. HTTP 404 o 500).
  */
 export async function solicitar(url, opciones = {}) {
-  // TODO: Implementar la llamada a fetch(url, opciones), comprobar respuesta.ok
-  // y devolver el objeto Response (lanzando Error si !respuesta.ok).
+  console.log("Servicio: iniciamos DELETE", url);
+  return fetch(url, { method: "DELETE", ...opciones }).then(
+    function (respuesta) {
+      console.log("Servicio: HTTP", respuesta.status, url);
+      if (!respuesta.ok) {
+        throw new Error("HTTP " + respuesta.status + " en " + url);
+      }
+      return respuesta;
+    },
+  );
 }
 
 /**
