@@ -1,0 +1,29 @@
+/* ESTILOS DEL PROYECTO. No son el objetivo de la sesión, pero facilitan leer la tabla.
+   Se conservan los nombres de clases del ejercicio: boton, boton-secundario,
+   boton-peligro, boton-pequeno y celda-acciones. */
+:root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #182437; background: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+.contenedor { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+.cabecera { background: #163e63; color: white; padding: 28px 0; }
+.cabecera h1 { margin: 4px 0; }
+.etiqueta { margin: 0; font-size: .85rem; opacity: .85; }
+.panel { background: white; border: 1px solid #dce3eb; border-radius: 12px; padding: 24px; margin: 32px 0; box-shadow: 0 6px 24px #12243a0a; }
+.encabezado-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.encabezado-panel h2 { margin: 0; }
+.encabezado-panel p { margin: 6px 0 0; color: #526277; }
+.estado { min-height: 1.5em; color: #3a526d; }
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { border-bottom: 1px solid #e3e8ef; padding: 12px 10px; vertical-align: top; }
+th { background: #eef3f8; white-space: nowrap; }
+tbody tr:hover { background: #f8fbff; }
+.celda-acciones { white-space: nowrap; }
+.boton { border: 1px solid transparent; border-radius: 6px; padding: 9px 12px; font: inherit; cursor: pointer; }
+.boton:focus-visible { outline: 3px solid #e3a83b; outline-offset: 2px; }
+.boton-secundario { background: #e8f0f9; border-color: #b7cde4; color: #164f7b; }
+.boton-peligro { background: #fff0f0; border-color: #f1bcbc; color: #9a2727; }
+.boton-pequeno { padding: 5px 8px; margin: 2px; font-size: .86rem; }
+.boton:disabled { opacity: .6; cursor: wait; }
+.nota { color: #526277; font-size: .9rem; }
+@media (max-width: 600px) { .panel { padding: 14px; } th, td { padding: 9px 7px; } }

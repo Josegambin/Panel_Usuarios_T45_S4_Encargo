@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Usuarios | Tabla</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- defer: el navegador descarga el JS, pero lo ejecuta cuando el HTML ya se ha analizado.
+       Así, cuando cargarUsuarios() busque #cuerpo-tabla, ese elemento ya existirá. -->
+  <!-- Biblioteca clásica: debe estar disponible antes del módulo. -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="js/main-s1.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="etiqueta">Desarrollo Web en Entorno Cliente · 2.º DAW</p>
+      <h1>Panel de Usuarios</h1>
+      <p>Sesión T45-4 · SweetAlert2 y borrado con confirmación</p>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section aria-labelledby="titulo-usuarios" class="panel">
+      <div class="encabezado-panel">
+        <div>
+          <h2 id="titulo-usuarios">Listado de usuarios</h2>
+          <p>Datos de prueba obtenidos de JSONPlaceholder. No se almacenan cambios.</p>
+        </div>
+        <!-- El botón permite repetir el experimento sin recargar toda la página.
+             Su evento se configura desde JS para practicar la separación de responsabilidades. -->
+        <button id="boton-recargar" class="boton boton-secundario" type="button">Volver a cargar</button>
+      </div>
+      <!-- role=status anuncia cambios de carga a lectores de pantalla. -->
+      <p id="estado-carga" class="estado" role="status" aria-live="polite">Preparando la petición…</p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Usuario</th>
+              <th scope="col">Email</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col">Ciudad</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <!-- IMPORTANTE: este id debe coincidir con getElementById("cuerpo-tabla") del JS.
+               La fila provisional será sustituida cuando lleguen los datos. -->
+          <tbody id="cuerpo-tabla">
+            <tr><td colspan="6">Aquí aparecerán los usuarios...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Borrar solicita confirmación y simula DELETE. Al recargar reaparecen los usuarios. Editar se implementará en la sesión 5.</p>
+    </section>
+  </main>
+</body>
+</html>
