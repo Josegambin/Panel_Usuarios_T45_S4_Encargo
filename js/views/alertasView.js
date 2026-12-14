@@ -9,7 +9,6 @@
  * @throws {Error} Si `globalThis.Swal?.fire` no es una función (ej. CDN bloqueado o sin red).
  */
 function obtenerSwal() {
-  // TODO: Verificar `typeof globalThis.Swal?.fire === "function"` y devolver `globalThis.Swal`.
   if (typeof globalThis.Swal?.fire !== "function") {
     throw new Error("SweetAlert2 no está disponible");
   }
@@ -31,10 +30,14 @@ function obtenerSwal() {
  * @throws {Error} Si SweetAlert2 no está disponible.
  */
 export async function confirmar(titulo, texto, accion = "Aceptar") {
-  // TODO: Invocar `obtenerSwal().fire(...)` y devolver el booleano `resultado.isConfirmed`.
   const resultado = await obtenerSwal().fire({
-    title: titulo, text: texto, icon: "warning", showCancelButton: true,
-    confirmButtonText: accion, cancelButtonText: "Cancelar", focusCancel: true
+    title: titulo,
+    text: texto,
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: accion,
+    cancelButtonText: "Cancelar",
+    focusCancel: true,
   });
   return resultado.isConfirmed;
 }
@@ -50,6 +53,5 @@ export async function confirmar(titulo, texto, accion = "Aceptar") {
  * @throws {Error} Si SweetAlert2 no está disponible.
  */
 export function informar(titulo, texto, icono = "info") {
-  // TODO: Devolver la promesa generada por `obtenerSwal().fire({ title: titulo, text: texto, icon: icono })`.
   return obtenerSwal().fire({ title: titulo, text: texto, icon: icono });
 }

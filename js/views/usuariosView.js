@@ -21,9 +21,10 @@ export function pintarFilaUsuario(usuario) {
   ["Editar", "Borrar"].forEach(function (texto) {
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.className = texto === "Editar"
-      ? "boton boton-secundario boton-pequeno btn-editar"
-      : "boton boton-peligro boton-pequeno btn-borrar";
+    boton.className =
+      texto === "Editar"
+        ? "boton boton-secundario boton-pequeno btn-editar"
+        : "boton boton-peligro boton-pequeno btn-borrar";
     boton.textContent = texto;
     boton.dataset.id = String(usuario.id);
     // Editar permanece deshabilitado hasta recibir el visto bueno de la funcionalidad DELETE.
@@ -82,7 +83,32 @@ export function bloquearRecarga(bloqueado) {
  * @returns {void}
  */
 export function escucharAcciones(alBorrar, alEditar) {
-  // TODO: Implementar la delegación de eventos sobre `#cuerpo-tabla`.
+  const cuerpo = document.getElementById("cuerpo-tabla");
+  if (!cuerpo) return;
+
+  cuerpo.addEventListener("click", function (evento) {
+    const boton = evento.target.closest("button.btn-borrar, button.btn-editar");
+    if (!boton || !cuerpo.contains(boton) || boton.disabled) {
+      return;
+    }
+
+    const id = Number(boton.dataset.id);
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return;
+    }
+
+    if (
+      boton.classList.contains("btn-borrar") &&
+      typeof alBorrar === "function"
+    ) {
+      alBorrar(id);
+    } else if (
+      boton.classList.contains("btn-editar") &&
+      typeof alEditar === "function"
+    ) {
+      alEditar(id);
+    }
+  });
 }
 
 /**
@@ -96,7 +122,13 @@ export function escucharAcciones(alBorrar, alEditar) {
  * @returns {void}
  */
 export function bloquearAcciones(bloqueado) {
-  // TODO: Actualizar la propiedad `.disabled` de todos los `button.btn-borrar` en `#cuerpo-tabla`.
+  const cuerpo = document.getElementById("cuerpo-tabla");
+  if (!cuerpo) return;
+
+  const botonesBorrar = cuerpo.querySelectorAll("button.btn-borrar");
+  botonesBorrar.forEach(function (boton) {
+    boton.disabled = Boolean(bloqueado);
+  });
 }
 
 /**
@@ -113,5 +145,24 @@ export function bloquearAcciones(bloqueado) {
  * @returns {void}
  */
 export function quitarUsuario(id) {
-  // TODO: Eliminar la fila afectada, comprobar si la tabla quedó vacía y actualizar el contador de estado.
+  const cuerpo = document.getElementById("cuerpo-tabla");
+  if (!cuerpo) return;
+
+  /* Eliminar caracteres especiales de CSS en el valor de id 
+   (como comillas, espacios, dos puntos, barras o símbolos)
+   para que el selector no rompa la sintaxis CSS ni provoque errores o inyecciones de selectores*/
+
+  const fila = cuerpo.querySelector(`tr[data-id="${CSS.escape(String(id))}"]`);
+  if (fila) {
+    fila.remove();
+  }
+
+  const restantes = cuerpo.querySelectorAll("tr[data-id]").length;
+  if (restantes === 0) {
+    mostrarMensaje("No hay usuarios disponibles.");
+    mostrarEstado("Usuarios cargados: 0");
+    return;
+  }
+
+  mostrarEstado(`Usuarios cargados: ${restantes}`);
 }
