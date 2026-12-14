@@ -94,16 +94,16 @@ Completa los métodos marcados con `// TODO` respetando la firma y el contrato J
 
 Antes de dar por finalizada la tarea, comprueba todos estos escenarios en **ambas páginas** (`tabla.html` y `promesas.html`) con las herramientas de desarrollo abiertas (`F12`):
 
-| Escenario | Acción a realizar | Comportamiento esperado |
-| :--- | :--- | :--- |
-| **1. Carga inicial** | Abrir `tabla.html` y `promesas.html`. | Se cargan 10 usuarios (y 5 publicaciones en `promesas.html`). Botones *Borrar* activos y *Editar* deshabilitados. |
-| **2. Cancelación** | Pulsar *Borrar* en un usuario y pulsar *Cancelar* o `Esc`. | En **Network (Fetch/XHR)** no aparece ninguna petición `DELETE`. La fila sigue en la tabla y los botones vuelven a habilitarse. |
-| **3. Borrado confirmado** | Pulsar *Borrar* y confirmar (*Sí, borrar*). | Se envía **un único** `DELETE /users/{id}` con estado `200`. Desaparece esa fila, el contador baja a 9 y aparece alerta de éxito. |
-| **4. Persistencia simulada** | Pulsar *Volver a cargar* tras borrar una fila. | El usuario vuelve a aparecer (JSONPlaceholder no persiste escrituras). |
-| **5. Recargas múltiples** | Pulsar *Volver a cargar* 3 veces y luego borrar 1 usuario. | Solo se ejecuta **una** petición `DELETE` (no hay *listeners* duplicados en `tbody`). |
-| **6. Vaciado completo** | Borrar sucesivamente los 10 usuarios de la tabla. | Aparece una fila informativa indicando que no hay usuarios disponibles y el contador marca `0`. |
-| **7. Fallo de red** | Con la página cargada, activar *Offline* en **Network** y confirmar un borrado. | La fila **no** se elimina, aparece alerta de error y los controles se desbloquean en `finally`. |
-| **8. Bloqueo de CDN** | Bloquear `cdn.jsdelivr.net` en **Network** (*Block request URL*), recargar y pulsar *Borrar*. | No se envía `DELETE` al servidor y el estado/consola refleja que SweetAlert2 no está disponible. |
+| Escenario                    | Acción a realizar                                                                             | Comportamiento esperado                                                                                                           |
+| :--------------------------- | :-------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Carga inicial**         | Abrir `tabla.html` y `promesas.html`.                                                         | Se cargan 10 usuarios (y 5 publicaciones en `promesas.html`). Botones *Borrar* activos y *Editar* deshabilitados.                 |
+| **2. Cancelación**           | Pulsar *Borrar* en un usuario y pulsar *Cancelar* o `Esc`.                                    | En **Network (Fetch/XHR)** no aparece ninguna petición `DELETE`. La fila sigue en la tabla y los botones vuelven a habilitarse.   |
+| **3. Borrado confirmado**    | Pulsar *Borrar* y confirmar (*Sí, borrar*).                                                   | Se envía **un único** `DELETE /users/{id}` con estado `200`. Desaparece esa fila, el contador baja a 9 y aparece alerta de éxito. |
+| **4. Persistencia simulada** | Pulsar *Volver a cargar* tras borrar una fila.                                                | El usuario vuelve a aparecer (JSONPlaceholder no persiste escrituras).                                                            |
+| **5. Recargas múltiples**    | Pulsar *Volver a cargar* 3 veces y luego borrar 1 usuario.                                    | Solo se ejecuta **una** petición `DELETE` (no hay *listeners* duplicados en `tbody`).                                             |
+| **6. Vaciado completo**      | Borrar sucesivamente los 10 usuarios de la tabla.                                             | Aparece una fila informativa indicando que no hay usuarios disponibles y el contador marca `0`.                                   |
+| **7. Fallo de red**          | Con la página cargada, activar *Offline* en **Network** y confirmar un borrado.               | La fila **no** se elimina, aparece alerta de error y los controles se desbloquean en `finally`.                                   |
+| **8. Bloqueo de CDN**        | Bloquear `cdn.jsdelivr.net` en **Network** (*Block request URL*), recargar y pulsar *Borrar*. | No se envía `DELETE` al servidor y el estado/consola refleja que SweetAlert2 no está disponible.                                  |
 
 ---
 
@@ -113,14 +113,18 @@ Junto con la carpeta de tu proyecto resuelto, **rellena las respuestas de este a
 
 1. **Inspección de red (`Network` → `Fetch/XHR`):**
    * Al confirmar el borrado del usuario con `id = 4`, ¿qué URL exacta, método HTTP y código de estado (`Status`) devuelve la API?
-   * **Respuesta del alumno:** *(escribe aquí tu observación)*
-
+   * **Respuesta del alumno: La confirmación de la elimancion del usuario muestra en Network la llamada a <https://jsonplaceholder.typicode.com/users/4> con el metodo "DELETE" devolviendo un 200 como codigo afirmando que ha sido correcta la eliminacion.
+  
 2. **Depuración paso a paso (`Sources` / `Console`):**
    * Si colocas un punto de interrupción (*breakpoint*) dentro de `confirmarYBorrar(id)` justo en la línea `if (!aceptado) return;` y pulsas **Cancelar** en el modal:
      a) ¿Qué valor tiene la variable `aceptado`?  
+         Al pulsar  "Cancelar" en la modal, aceptado en disnto de TRUE, se ejecuta el return.
      b) ¿Se ejecuta el bloque `finally` antes de salir de la función? ¿Qué ocurriría en la interfaz si no existiera ese `finally`?
-   * **Respuesta del alumno:** *(escribe aquí tu explicación)*
+         El finally dentro de un Try se ejecuta siempre a no ser que se cierre la app de golpe.
+         Si no existiria en finally, ciertas cosas se quedarian con valor anterior y la app se quedaria bloqueada.
 
 3. **Arquitectura y separación de responsabilidades:**
    * Supón que mañana migramos el backend de JSONPlaceholder a una API propia en PHP que devuelve `204 No Content` (cuerpo completamente vacío) al hacer `DELETE`. ¿Qué archivos de tu proyecto habría que modificar y por qué no fallaría tu servicio actual al recibir una respuesta sin JSON?
-   * **Respuesta del alumno:** *(escribe aquí tu justificación técnica)*
+   * **Respuesta del alumno:**  Modificariamos el fichero de "Config" para la url y el services para cambiar la coletilla de la url.
+   El error 204 no daria error debido a aque se comprueba el "respuesta.Ok".
+   No fallaria  el servicioan json porque se comprueba antes que contenga datos.
