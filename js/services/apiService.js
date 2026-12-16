@@ -14,22 +14,26 @@
  */
 export async function solicitar(url, opciones = {}) {
   const { nombreUsuario, ...fetchOpciones } = opciones;
+
+  console.log(opciones);
+  const urlStr = String(url);
+  const urlBase = urlStr.includes("/")
+    ? urlStr.substring(0, urlStr.lastIndexOf("/") + 1)
+    : `${urlStr}/`;
+
   console.log(
     "Servicio:",
     fetchOpciones.method ?? "GET",
-    url,
-    nombreUsuario ? `${nombreUsuario}` : "",
+    `${urlBase}${nombreUsuario || ""}`,
   );
 
-  // return fetch(url, {...opciones }).then(
   const respuesta = await fetch(url, opciones);
   console.log(
     "Servicio:",
     fetchOpciones.method ?? "GET",
-    respuesta.status,
-    url,
-    nombreUsuario ? `${nombreUsuario}` : "",
+    `${urlBase}${nombreUsuario || ""}`,
   );
+
   if (!respuesta.ok) {
     throw new Error("HTTP " + respuesta.status + " en " + url);
   }
