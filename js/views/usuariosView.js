@@ -166,3 +166,10 @@ export function quitarUsuario(id) {
 
   mostrarEstado(`Usuarios cargados: ${restantes}`);
 }
+
+export function obtenerNombreUsuarioPorId(id) {
+  const fila = document.querySelector(
+    `#cuerpo-tabla tr[data-id="${String(id)}"]`,
+  );
+  return fila?.children[1]?.textContent?.trim() || "";
+}

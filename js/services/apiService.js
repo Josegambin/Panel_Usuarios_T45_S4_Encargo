@@ -13,16 +13,27 @@
  * @throws {Error} Si falla la red o si `respuesta.ok` es `false` (ej. HTTP 404 o 500).
  */
 export async function solicitar(url, opciones = {}) {
-  console.log("Servicio: iniciamos DELETE", url);
-  return fetch(url, { method: "DELETE", ...opciones }).then(
-    function (respuesta) {
-      console.log("Servicio: HTTP", respuesta.status, url);
-      if (!respuesta.ok) {
-        throw new Error("HTTP " + respuesta.status + " en " + url);
-      }
-      return respuesta;
-    },
+  const { nombreUsuario, ...fetchOpciones } = opciones;
+  console.log(
+    "Servicio:",
+    fetchOpciones.method ?? "GET",
+    url,
+    nombreUsuario ? `${nombreUsuario}` : "",
   );
+
+  // return fetch(url, {...opciones }).then(
+  const respuesta = await fetch(url, opciones);
+  console.log(
+    "Servicio:",
+    fetchOpciones.method ?? "GET",
+    respuesta.status,
+    url,
+    nombreUsuario ? `${nombreUsuario}` : "",
+  );
+  if (!respuesta.ok) {
+    throw new Error("HTTP " + respuesta.status + " en " + url);
+  }
+  return respuesta;
 }
 
 /**
@@ -33,7 +44,7 @@ export async function solicitar(url, opciones = {}) {
  * @returns {Promise<Array<unknown>>} Listado de elementos validado.
  * @throws {Error} Si falla la petición HTTP o el cuerpo no es un array.
  */
-export async function obtenerJson(url) {
+export async function obtenerJson1(url) {
   console.log("Servicio: iniciamos GET", url);
   // Nota: una vez implementada `solicitar(url)`, puedes refactorizar estas líneas
   // para reutilizar `const respuesta = await solicitar(url);`.
@@ -42,6 +53,16 @@ export async function obtenerJson(url) {
   if (!respuesta.ok) {
     throw new Error("HTTP " + respuesta.status + " en " + url);
   }
+  const datos = await respuesta.json();
+  if (!Array.isArray(datos)) {
+    throw new Error("La API no devolvió un array: " + url);
+  }
+  return datos;
+}
+
+export async function obtenerJson(url) {
+  console.log("Servicio: iniciamos GET", url);
+  const respuesta = await solicitar(url);
   const datos = await respuesta.json();
   if (!Array.isArray(datos)) {
     throw new Error("La API no devolvió un array: " + url);

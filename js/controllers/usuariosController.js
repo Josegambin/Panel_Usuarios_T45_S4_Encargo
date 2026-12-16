@@ -7,6 +7,7 @@ import {
   bloquearRecarga,
   bloquearAcciones,
   quitarUsuario,
+  obtenerNombreUsuarioPorId,
 } from "../views/usuariosView.js";
 import { obtenerUsuarios, borrarUsuario } from "../services/usuariosService.js";
 
@@ -64,15 +65,12 @@ export async function confirmarYBorrar(id) {
 
   let borradoCorrecto = false;
 
-  const fila = document.querySelector(
-    `#cuerpo-tabla tr[data-id="${String(id)}"]`,
-  );
-  const username = fila?.children[0]?.textContent?.trim() || "";
-  const detalle = username ? `${username}` : "";
+  const nombre = obtenerNombreUsuarioPorId(id);
+
   try {
     const aceptado = await confirmar(
       "Confirmar borrado",
-      `¿Deseas eliminar el usuario ${detalle}?`,
+      `¿Deseas eliminar el usuario ${nombre}?`,
       "Eliminar",
     );
 
@@ -81,9 +79,9 @@ export async function confirmarYBorrar(id) {
     }
 
     mostrarEstado("Eliminando usuario...");
-    await borrarUsuario(id);
+    await borrarUsuario(id, nombre);
     quitarUsuario(id);
-    mostrarEstado(`Usuario ${detalle} eliminado correctamente.`);
+    mostrarEstado(`Usuario ${nombre} eliminado correctamente.`);
     borradoCorrecto = true;
   } catch (error) {
     console.error("Error al borrar usuario:", error);
@@ -100,11 +98,15 @@ export async function confirmarYBorrar(id) {
   }
 
   if (borradoCorrecto) {
-    await informar(
-      "Usuario eliminado",
-      `El usuario ${detalle} se ha eliminado correctamente.`,
-      "success",
-    );
+    try {
+      await informar(
+        "Usuario eliminado",
+        `El usuario ${nombre} se ha eliminado correctamente.`,
+        "success",
+      );
+    } catch (error) {
+      console.error("Error al mostrar el aviso de éxito:", error);
+    }
   }
 }
 

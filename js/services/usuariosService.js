@@ -23,9 +23,12 @@ export function obtenerUsuarios() {
  * @returns {Promise<void>} Promesa que se cumple si el servidor responde con estado 2xx.
  * @throws {Error} Si el identificador no es válido o si la petición HTTP falla.
  */
-export async function borrarUsuario(id) {
+export async function borrarUsuario(id, nombre) {
   if (!Number.isSafeInteger(id) || id <= 0) {
     throw new Error("ID de usuario no válido");
   }
-  return solicitar(`${URL_USUARIOS}/${id}`, { method: "DELETE" });
+  return solicitar(`${URL_USUARIOS}/${id}`, {
+    method: "DELETE",
+    nombreUsuario: nombre,
+  });
 }
