@@ -10,6 +10,7 @@ function crearCelda(fila, contenido) {
 export function pintarFilaUsuario(usuario) {
   const fila = document.createElement("tr");
   fila.dataset.id = String(usuario.id); // Identificador del recurso, no posición.
+  fila.dataset.usuario = JSON.stringify(usuario);
   crearCelda(fila, usuario.name);
   crearCelda(fila, usuario.username);
   crearCelda(fila, usuario.email);
@@ -167,9 +168,16 @@ export function quitarUsuario(id) {
   mostrarEstado(`Usuarios cargados: ${restantes}`);
 }
 
-export function obtenerNombreUsuarioPorId(id) {
+export function obtenerUsuarioPorId(id) {
   const fila = document.querySelector(
     `#cuerpo-tabla tr[data-id="${String(id)}"]`,
   );
-  return fila?.children[1]?.textContent?.trim() || "";
+
+  if (!fila?.dataset.usuario) return null;
+
+  try {
+    return JSON.parse(fila.dataset.usuario);
+  } catch {
+    throw new Error(`No se pudo parsear el usuario con id ${id} desde el DOM.`);
+  }
 }

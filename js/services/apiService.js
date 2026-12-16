@@ -13,7 +13,7 @@
  * @throws {Error} Si falla la red o si `respuesta.ok` es `false` (ej. HTTP 404 o 500).
  */
 export async function solicitar(url, opciones = {}) {
-  const { nombreUsuario, ...fetchOpciones } = opciones;
+  const { usuario, ...fetchOpciones } = opciones;
 
   console.log(opciones);
   const urlStr = String(url);
@@ -24,14 +24,14 @@ export async function solicitar(url, opciones = {}) {
   console.log(
     "Servicio:",
     fetchOpciones.method ?? "GET",
-    `${urlBase}${nombreUsuario || ""}`,
+    `${urlBase}${usuario?.username || ""}`,
   );
 
   const respuesta = await fetch(url, opciones);
   console.log(
     "Servicio:",
     fetchOpciones.method ?? "GET",
-    `${urlBase}${nombreUsuario || ""}`,
+    `${urlBase}${usuario?.username || ""}`,
   );
 
   if (!respuesta.ok) {

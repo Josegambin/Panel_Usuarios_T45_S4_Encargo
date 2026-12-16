@@ -7,7 +7,7 @@ import {
   bloquearRecarga,
   bloquearAcciones,
   quitarUsuario,
-  obtenerNombreUsuarioPorId,
+  obtenerUsuarioPorId,
 } from "../views/usuariosView.js";
 import { obtenerUsuarios, borrarUsuario } from "../services/usuariosService.js";
 
@@ -65,7 +65,8 @@ export async function confirmarYBorrar(id) {
 
   let borradoCorrecto = false;
 
-  const nombre = obtenerNombreUsuarioPorId(id);
+  const usuario = obtenerUsuarioPorId(id);
+  const nombre = usuario?.username || "desconocido";
 
   try {
     const aceptado = await confirmar(
@@ -79,7 +80,7 @@ export async function confirmarYBorrar(id) {
     }
 
     mostrarEstado("Eliminando usuario...");
-    await borrarUsuario(id, nombre);
+    await borrarUsuario(id, usuario);
     quitarUsuario(id);
     mostrarEstado(`Usuario ${nombre} eliminado correctamente.`);
     borradoCorrecto = true;
